@@ -16,7 +16,7 @@ import reviewDiscussion from '../img/review-discussion.png';
 import reviewMentorship from '../img/review-mentorship.png';
 import reviewStudio from '../img/review-studio.png';
 import eyeIcon from '../img/eye.svg';
-import userIcon from '../img/user.svg';
+import userIcon from '../img/User.svg';
 import Search from './components/Search';
 import { cards as defaultMapCards } from './data/cards.mjs';
 function FolderArt({openExample}){
