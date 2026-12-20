@@ -20,10 +20,16 @@ module.exports = {
         },
       },
       { test: /\.css$/i, use: ['style-loader', 'css-loader'] },
-      { test: /\.(ttf|woff2?)$/i, type: 'asset/resource' },
+      { test: /\.(ttf|woff2?|png|jpe?g|webp|mp4)$/i, type: 'asset/resource' },
       { test: /\.svg$/i, type: 'asset/resource' },
     ],
   },
   plugins: [new HtmlWebpackPlugin({ template: './src/index.html' })],
-  devServer: { port: 3000 },
+  devServer: {
+    host: '127.0.0.1', port: 3000,
+    setupMiddlewares(middlewares, server) {
+      server.app.use('/api/chat', require('./server/chat.cjs')());
+      return middlewares;
+    },
+  },
 };
